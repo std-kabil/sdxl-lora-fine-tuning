@@ -1,0 +1,51 @@
+{
+    "pretrained_model_name_or_path": "stabilityai/stable-diffusion-xl-base-1.0",
+    "v2": false,
+    "v_parameterization": false,
+    "sdxl": true,
+    
+    "train_data_dir": "dataset/processed",
+    "output_dir": "output/lora",
+    "output_name": "lora_adapter",
+    "save_model_as": "safetensors",
+    
+    "resolution": "1024,1024",
+    "train_batch_size": 1,
+    "max_train_epochs": 10,
+    "learning_rate": 0.0001,
+    "unet_lr": 0.0001,
+    "text_encoder_lr": 0.00005,
+    "lr_scheduler": "cosine_with_restarts",
+    "lr_warmup_steps": 100,
+    "lr_scheduler_num_cycles": 3,
+    
+    "network_module": "networks.lora",
+    "network_dim": 128,
+    "network_alpha": 128,
+    
+    "optimizer_type": "AdamW8bit",
+    "mixed_precision": "fp16",
+    "save_precision": "fp16",
+    "gradient_checkpointing": true,
+    "gradient_accumulation_steps": 1,
+    
+    "max_token_length": 225,
+    "caption_extension": ".txt",
+    "shuffle_caption": true,
+    "keep_tokens": 1,
+    
+    "seed": 42,
+    "clip_skip": 2,
+    "noise_offset": 0.0,
+    "adaptive_noise_scale": 0.0,
+    
+    "cache_latents": true,
+    "cache_latents_to_disk": true,
+    
+    "save_every_n_epochs": 2,
+    "save_last_n_epochs": 3,
+    
+    "sample_every_n_epochs": 2,
+    "sample_prompts": "../config/sample_prompts.txt",
+    "sample_sampler": "euler_a"
+}
